@@ -1,0 +1,58 @@
+{
+  "_comment": "This is a reference — Hermes config lives at ~/.hermes/config.yaml (YAML, not JSON).",
+  "_comment2": "Merge the sections below into your ~/.hermes/config.yaml, then run: hermes config check",
+
+  "model": {
+    "default": "claude-sonnet-4-20250514",
+    "provider": "anthropic"
+  },
+
+  "mcp_servers": {
+    "homedex": {
+      "url": "http://localhost:8000/mcp",
+      "_comment": "Start the tool server first: uvicorn api_server:app --reload --port 8000",
+      "_tools_available": [
+        "scan", "add_item", "get_inventory", "update_item", "delete_item",
+        "get_expiring", "get_low_stock",
+        "get_shopping_list", "add_shopping_item", "mark_purchased", "generate_shopping_list",
+        "get_recipes"
+      ]
+    }
+  },
+
+  "skills": {
+    "_comment": "Copy skills/homedex.md into ~/.hermes/skills/homedex/SKILL.md",
+    "config": {
+      "homedex": {
+        "api_url": "http://localhost:8000"
+      }
+    }
+  },
+
+  "display": {
+    "platforms": {
+      "telegram": {
+        "tool_progress": "verbose"
+      }
+    }
+  },
+
+  "_env_vars_needed": {
+    "file": "~/.hermes/.env",
+    "vars": {
+      "ANTHROPIC_API_KEY": "your-key-here",
+      "TELEGRAM_BOT_TOKEN": "your-bot-token-here",
+      "TELEGRAM_ALLOWED_USERS": "your-telegram-user-id"
+    }
+  },
+
+  "_setup_steps": [
+    "1. pip install -r requirements.txt",
+    "2. sudo apt-get install libzbar0  (Linux)  OR  brew install zbar  (Mac)",
+    "3. Add env vars to ~/.hermes/.env",
+    "4. Merge mcp_servers + skills sections into ~/.hermes/config.yaml",
+    "5. mkdir -p ~/.hermes/skills/homedex && cp skills/homedex.md ~/.hermes/skills/homedex/SKILL.md",
+    "6. uvicorn api_server:app --reload --port 8000   # start tool server",
+    "7. hermes gateway                                 # start Telegram gateway"
+  ]
+}
